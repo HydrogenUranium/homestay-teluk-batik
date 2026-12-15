@@ -65,6 +65,8 @@ export const COPY = {
       photo: "Photo",
       prev: "Previous place",
       next: "Next place",
+      pause: "Pause the moving guide",
+      play: "Play the moving guide",
       all: "See all places",
     },
     know: {
@@ -183,6 +185,8 @@ export const COPY = {
       photo: "Gambar",
       prev: "Tempat sebelum",
       next: "Tempat seterusnya",
+      pause: "Hentikan panduan bergerak",
+      play: "Mainkan panduan bergerak",
       all: "Lihat semua tempat",
     },
     know: {

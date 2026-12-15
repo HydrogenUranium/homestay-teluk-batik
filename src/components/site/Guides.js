@@ -67,7 +67,7 @@ export default function Guides() {
             {c.guide.intro} <Link href="/nearby-attractions">{c.guide.all}</Link>
           </p>
         </div>
-        <div className="gtrack" id="gt">
+        <div className="gtrack" id="gt" aria-roledescription="carousel" aria-label={c.guide.title}>
           {GUIDE_CARDS.map((card, i) => (
             <GuideCard key={card.slug} card={card} index={i} />
           ))}
@@ -79,6 +79,21 @@ export default function Guides() {
             ))}
           </div>
           <div style={{ display: "flex", gap: 8 }}>
+            <button
+              className="cnav cplay"
+              type="button"
+              id="gpl"
+              aria-label={c.guide.pause}
+              data-pause={c.guide.pause}
+              data-play={c.guide.play}
+            >
+              <span className="i-pause">
+                <Icon name="pause" size={18} />
+              </span>
+              <span className="i-play">
+                <Icon name="play" size={18} />
+              </span>
+            </button>
             <button className="cnav" type="button" id="gp" aria-label={c.guide.prev}>
               <Icon name="arrowL" />
             </button>

@@ -139,7 +139,15 @@ p{margin:0}
 .cbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .cdots{display:flex;gap:6px}
 .cdots i{width:7px;height:7px;border-radius:7px;background:#B5CCE0;transition:width .35s var(--ease),background .35s}
+.cdots i{position:relative;overflow:hidden}
 .cdots i.on{width:24px;background:var(--sea)}
+.cdots.run i.on{background:#B5CCE0}
+.cdots.run i.on::after{content:"";position:absolute;inset:0;background:var(--sea);border-radius:inherit;transform-origin:left;animation:gfill var(--gdelay,4.2s) linear forwards}
+@keyframes gfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cplay .i-play{display:none}
+.cplay.off .i-play{display:grid}
+.cplay.off .i-pause{display:none}
+.cplay span{display:grid;place-items:center}
 .cnav{width:46px;height:46px;border-radius:50%;border:1px solid #C9D9E6;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
 .cnav:active{transform:scale(.92)}
 /* facts + faq */

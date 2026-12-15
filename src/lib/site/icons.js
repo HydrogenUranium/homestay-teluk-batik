@@ -12,5 +12,7 @@ export const ICONS = {
  "pin": "<path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>",
  "arrowL": "<path d=\"M15 5l-7 7 7 7\"/>",
  "arrowR": "<path d=\"M9 5l7 7-7 7\"/>",
+ "pause": "<path d=\"M9 6v12M15 6v12\"/>",
+ "play": "<path d=\"M8 5.5v13l10.5-6.5z\"/>",
  "cal": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>"
 };

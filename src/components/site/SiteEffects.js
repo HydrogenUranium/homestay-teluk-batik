@@ -107,6 +107,93 @@ export default function SiteEffects() {
       const gn = $("#gn");
       if (gp) on(gp, "click", () => go(-1));
       if (gn) on(gn, "click", () => go(1));
+      // Auto-scroll: moves one card every few seconds, back to the first at the end.
+      // Pauses on hover, touch, keyboard focus, off-screen or a hidden tab; the
+      // play/pause button stops it for good. Off by default for reduced motion.
+      const DELAY = 4200;
+      const gpl = $("#gpl");
+      const dotsBox = $("#gd");
+      let stopped = reduce;
+      let hover = false;
+      let focused = false;
+      let seen = false;
+      let lastUser = 0;
+      let timer = 0;
+      const atEnd = () => gt.scrollLeft + gt.clientWidth >= gt.scrollWidth - 6;
+      const running = () => !stopped && !hover && !focused && seen && !d.hidden && Date.now() - lastUser > 7000;
+      const paint = () => {
+        if (dotsBox) {
+          dotsBox.style.setProperty("--gdelay", `${DELAY}ms`);
+          dotsBox.classList.toggle("run", running());
+        }
+        if (gpl) {
+          gpl.classList.toggle("off", stopped);
+          gpl.setAttribute("aria-label", stopped ? gpl.dataset.play : gpl.dataset.pause);
+          gpl.setAttribute("aria-pressed", stopped ? "true" : "false");
+        }
+      };
+      const schedule = () => {
+        clearTimeout(timer);
+        paint();
+        timer = setTimeout(() => {
+          if (running()) {
+            if (atEnd()) gt.scrollTo({ left: 0, behavior: "smooth" });
+            else go(1);
+          }
+          schedule();
+        }, DELAY);
+      };
+      const touched = () => {
+        lastUser = Date.now();
+        schedule();
+      };
+      on(gt, "pointerenter", (e) => {
+        if (e.pointerType === "mouse") {
+          hover = true;
+          paint();
+        }
+      });
+      on(gt, "pointerleave", (e) => {
+        if (e.pointerType === "mouse") {
+          hover = false;
+          schedule();
+        }
+      });
+      on(gt, "pointerdown", touched, { passive: true });
+      on(gt, "touchstart", touched, { passive: true });
+      on(gt, "wheel", touched, { passive: true });
+      on(gt, "focusin", () => {
+        focused = true;
+        paint();
+      });
+      on(gt, "focusout", () => {
+        focused = false;
+        schedule();
+      });
+      if (gp) on(gp, "click", touched);
+      if (gn) on(gn, "click", touched);
+      if (gpl) {
+        on(gpl, "click", () => {
+          stopped = !stopped;
+          lastUser = 0;
+          schedule();
+        });
+      }
+      on(d, "visibilitychange", schedule);
+      const vis = new IntersectionObserver(
+        (entries) => {
+          seen = entries.some((e) => e.isIntersecting);
+          schedule();
+        },
+        { threshold: 0.35 },
+      );
+      vis.observe(gt);
+      cleanups.push(() => {
+        vis.disconnect();
+        clearTimeout(timer);
+      });
+      schedule();
+
       on(gt, "keydown", (e) => {
         if (e.key === "ArrowRight") {
           e.preventDefault();
