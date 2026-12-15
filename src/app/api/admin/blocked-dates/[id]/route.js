@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { assertAdmin } from "../../guard";
+import { assertAdmin, badRequest } from "../../guard";
+import { isKnownHomestaySlug, isSafeId } from "@/lib/security/validate";
 import { removeBlockedDate } from "@/lib/data/provider";
 
 export async function DELETE(request, { params }) {
@@ -11,8 +12,8 @@ export async function DELETE(request, { params }) {
   try {
     const { id } = await params;
     const homestaySlug = request.nextUrl.searchParams.get("homestaySlug");
-    if (!homestaySlug) {
-      return NextResponse.json({ message: "homestaySlug is required." }, { status: 400 });
+    if (!isKnownHomestaySlug(homestaySlug) || !isSafeId(id)) {
+      return badRequest();
     }
 
     await removeBlockedDate(homestaySlug, id, { accessToken: auth.supabaseAccessToken });

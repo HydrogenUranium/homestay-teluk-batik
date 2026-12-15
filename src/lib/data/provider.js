@@ -2,6 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import { assertWritesAllowed } from "@/lib/utils/write-guard";
 import { DEFAULT_BLOCKED_DATES, HOMESTAYS, getHomestayBySlug } from "./homestays";
 
 const localDataPath = path.join(process.cwd(), "src", "db", "local-data.json");
@@ -16,6 +17,7 @@ async function readLocalData() {
 }
 
 async function writeLocalData(data) {
+  assertWritesAllowed();
   await fs.writeFile(localDataPath, JSON.stringify(data, null, 2), "utf-8");
 }
 
@@ -202,6 +204,7 @@ async function getSupabaseHomestayContent() {
 }
 
 export async function addBlockedDate(homestaySlug, date, options = {}) {
+  assertWritesAllowed();
   if (shouldUseSupabase()) {
     const { primaryClient, fallbackClient } = getMutationClients(options.accessToken);
     const query = (client) =>
@@ -235,6 +238,7 @@ export async function addBlockedDate(homestaySlug, date, options = {}) {
 }
 
 export async function removeBlockedDate(homestaySlug, blockedId, options = {}) {
+  assertWritesAllowed();
   if (shouldUseSupabase()) {
     const { primaryClient, fallbackClient } = getMutationClients(options.accessToken);
     const query = (client) => client.from("homestay_blocked_dates").delete().eq("id", blockedId);
@@ -260,6 +264,7 @@ export async function uploadImage(
   { homestaySlug, altText, fileBuffer, originalName, contentType },
   options = {},
 ) {
+  assertWritesAllowed();
   const homestay = getHomestayBySlug(homestaySlug);
   if (!homestay) {
     throw new Error("Invalid homestay slug");
@@ -340,6 +345,7 @@ export async function uploadImage(
 }
 
 export async function deleteImage({ homestaySlug, imageId }, options = {}) {
+  assertWritesAllowed();
   if (shouldUseSupabase()) {
     const { primaryClient, fallbackClient } = getMutationClients(options.accessToken);
     const bucket = process.env.SUPABASE_STORAGE_BUCKET || "homestay_images";
@@ -391,6 +397,7 @@ export async function deleteImage({ homestaySlug, imageId }, options = {}) {
 }
 
 export async function reorderImages({ homestaySlug, imageIds }, options = {}) {
+  assertWritesAllowed();
   if (shouldUseSupabase()) {
     const { primaryClient, fallbackClient } = getMutationClients(options.accessToken);
     const reorderWithClient = async (client) => {

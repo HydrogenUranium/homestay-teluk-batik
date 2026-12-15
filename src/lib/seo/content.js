@@ -107,6 +107,21 @@ export const attractionGuides = [
     useCase:
       "Contoh plan: urusan pagi di kawasan TLDM, kembali ke homestay untuk rehat, kemudian sambung aktiviti santai sekitar bandar.",
   },
+  {
+    slug: "lumut-bay-waterpark",
+    title: "Lumut Bay Waterpark",
+    subtitle: "Taman air keluarga di Jalan Teluk Batik dengan gelongsor dan kolam kembung besar",
+    intro:
+      "Lumut Bay Waterpark ialah taman air di Jalan Teluk Batik, Lumut, dengan gelongsor air dan kolam kembung yang besar untuk kanak-kanak dan keluarga.",
+    whyVisit:
+      "Sesuai untuk hari panas atau petang selepas ke pantai. Taman ini dibuka dari 3 petang pada hari biasa, dan dari 10 pagi pada hujung minggu, cuti sekolah dan cuti umum.",
+    practicalBase:
+      "Homestay Teluk Batik dan Homestay Lekir Tanjung Kepah berada di kawasan yang sama, jadi mudah untuk balik berehat, mandi dan makan malam selepas bermain air.",
+    suits:
+      "Sesuai untuk keluarga dengan anak-anak. Kanak-kanak berumur 12 tahun ke bawah mesti ditemani orang dewasa berumur 18 tahun ke atas.",
+    useCase:
+      "Contoh plan: pantai pada waktu pagi, rehat di homestay waktu tengah hari, kemudian ke taman air pada waktu petang. Makanan luar tidak dibenarkan, tetapi loker dan tiub boleh disewa.",
+  },
 ];
 
 export const faqStructuredItems = [

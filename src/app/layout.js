@@ -1,16 +1,23 @@
-import { DM_Sans, Space_Grotesk } from "next/font/google";
+import { Manrope, Newsreader } from "next/font/google";
 import "./globals.css";
+import "./site.css";
 import { buildCanonicalUrl } from "@/lib/utils/format";
+import { getDefaultOpenGraph, OG_IMAGE_PATH } from "@/lib/seo/schema";
 import { LanguageProvider } from "@/lib/i18n/language";
 
-const bodyFont = DM_Sans({
+// Approved fonts: Newsreader for headings, Manrope for text.
+const bodyFont = Manrope({
   subsets: ["latin"],
   variable: "--font-body",
+  display: "swap",
 });
 
-const headingFont = Space_Grotesk({
+const headingFont = Newsreader({
   subsets: ["latin"],
+  weight: ["500"],
+  style: ["normal", "italic"],
   variable: "--font-heading",
+  display: "swap",
 });
 
 export const metadata = {
@@ -20,56 +27,32 @@ export const metadata = {
     template: "%s | Homestay Teluk Batik",
   },
   description:
-    "Cari homestay Teluk Batik dan homestay Lumut yang selesa untuk family trip, mandi pantai, Marina Island, Pulau Pangkor route, dan Bukit 300. Semak availability dan book via WhatsApp.",
+    "Dua homestay keluarga dekat Pantai Teluk Batik, Lumut: Homestay Teluk Batik dan Homestay Lekir Tanjung Kepah. Semak tarikh dan tempah melalui WhatsApp.",
   applicationName: "Homestay Teluk Batik",
-  alternates: {
-    canonical: buildCanonicalUrl("/"),
-    languages: {
-      "en-MY": buildCanonicalUrl("/"),
-      "ms-MY": buildCanonicalUrl("/"),
-    },
-  },
   openGraph: {
-    title: "Homestay Teluk Batik & Homestay Lekir Tanjung Kepah",
-    description:
-      "Homestay near Teluk Batik, Lumut with family-friendly spaces, photo galleries, and calendar availability.",
-    url: buildCanonicalUrl("/"),
-    type: "website",
     siteName: "Homestay Teluk Batik",
-    locale: "en_MY",
-    images: [
-      {
-        url: buildCanonicalUrl("/branding/og-homestay-teluk-batik.svg"),
-        width: 1200,
-        height: 630,
-        alt: "Homestay Teluk Batik and Homestay Lekir Tanjung Kepah",
-      },
-    ],
+    type: "website",
+    locale: "ms_MY",
+    alternateLocale: ["en_MY"],
+    images: getDefaultOpenGraph(),
   },
   twitter: {
     card: "summary_large_image",
-    title: "Homestay Teluk Batik & Lekir Tanjung Kepah",
-    description: "Check availability and book your Teluk Batik holiday stay via WhatsApp.",
-    images: [buildCanonicalUrl("/branding/og-homestay-teluk-batik.svg")],
+    images: [buildCanonicalUrl(OG_IMAGE_PATH)],
   },
-  keywords: [
-    "homestay Teluk Batik",
-    "homestay Lumut",
-    "Pantai Teluk Batik",
-    "homestay murah",
-    "Marina Island",
-    "Pulau Pangkor",
-    "TLDM Lumut",
-    "Bukit 300 Lumut",
-    "best homestay Teluk Batik",
-    "homestay swimming pool",
-  ],
+  formatDetection: { telephone: false, email: false, address: false },
+};
+
+export const viewport = {
+  themeColor: "#1F5E8E",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${bodyFont.variable} ${headingFont.variable} font-sans`}>
+    <html lang="en" className={`${bodyFont.variable} ${headingFont.variable}`}>
+      <body className="font-sans">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

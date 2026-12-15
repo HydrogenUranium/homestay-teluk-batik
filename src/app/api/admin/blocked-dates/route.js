@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { assertAdmin } from "../guard";
+import { HOMESTAY_SLUGS } from "@/lib/security/validate";
 import { addBlockedDate } from "@/lib/data/provider";
 
 const bodySchema = z.object({
-  homestaySlug: z.string().min(1),
+  homestaySlug: z.enum(HOMESTAY_SLUGS),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 

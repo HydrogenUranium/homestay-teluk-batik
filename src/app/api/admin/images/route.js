@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { assertAdmin } from "../guard";
+import { assertAdmin, badRequest } from "../guard";
+import { HOMESTAY_SLUGS, MAX_UPLOAD_BYTES, detectImageType } from "@/lib/security/validate";
 import { uploadImage } from "@/lib/data/provider";
 
 const uploadSchema = z.object({
-  homestaySlug: z.string().min(1),
-  altText: z.string().optional(),
+  homestaySlug: z.enum(HOMESTAY_SLUGS),
+  altText: z.string().max(200).optional(),
 });
 
 export async function POST(request) {
@@ -26,13 +27,20 @@ export async function POST(request) {
       return NextResponse.json({ message: "Image file is required." }, { status: 400 });
     }
 
-    const arrayBuffer = await file.arrayBuffer();
+    if (file.size > MAX_UPLOAD_BYTES) {
+      return badRequest("The picture is too big. Please use one under 8 MB.");
+    }
+    const fileBuffer = Buffer.from(await file.arrayBuffer());
+    const detected = detectImageType(fileBuffer);
+    if (!detected) {
+      return badRequest("Only JPEG, PNG or WebP pictures can be uploaded.");
+    }
     const image = await uploadImage({
       homestaySlug: values.homestaySlug,
       altText: values.altText,
-      fileBuffer: Buffer.from(arrayBuffer),
-      originalName: file.name,
-      contentType: file.type || "image/jpeg",
+      fileBuffer,
+      originalName: `photo.${detected.ext}`,
+      contentType: detected.contentType,
     }, {
       accessToken: auth.supabaseAccessToken,
     });
