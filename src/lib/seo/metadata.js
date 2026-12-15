@@ -1,29 +1,34 @@
 import { buildCanonicalUrl } from "@/lib/utils/format";
-import { getDefaultOpenGraph } from "./schema";
+import { getDefaultOpenGraph, OG_IMAGE_PATH } from "./schema";
 
-export function createPageMetadata({ title, description, pathname, keywords = [] }) {
+const SITE_NAME = "Homestay Teluk Batik";
+
+// Full share tags on every page, so a link pasted into WhatsApp, Facebook, X,
+// Telegram, LinkedIn or iMessage shows the picture, title and description.
+export function createPageMetadata({ title, description, pathname, keywords, type = "website" }) {
   const canonical = buildCanonicalUrl(pathname);
+  const plainTitle = typeof title === "string" ? `${title} | ${SITE_NAME}` : title.absolute;
 
   return {
     title,
     description,
-    keywords,
-    alternates: {
-      canonical,
-    },
+    ...(keywords?.length ? { keywords } : {}),
+    alternates: { canonical },
     openGraph: {
-      title,
+      title: plainTitle,
       description,
       url: canonical,
-      type: "website",
-      locale: "en_MY",
+      siteName: SITE_NAME,
+      type,
+      locale: "ms_MY",
+      alternateLocale: ["en_MY"],
       images: getDefaultOpenGraph(),
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: plainTitle,
       description,
-      images: [buildCanonicalUrl("/branding/og-homestay.jpg")],
+      images: [{ url: buildCanonicalUrl(OG_IMAGE_PATH), alt: getDefaultOpenGraph()[0].alt }],
     },
   };
 }

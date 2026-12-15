@@ -1,34 +1,36 @@
-import Hero from "@/components/home/Hero";
-import HomestaySection from "@/components/home/HomestaySection";
-import NearbyAttractions from "@/components/home/NearbyAttractions";
-import FaqSection from "@/components/home/FaqSection";
-import ContactBand from "@/components/home/ContactBand";
+import SitePage from "@/components/site/SitePage";
+import { BookingProvider } from "@/components/site/Booking";
+import Hero from "@/components/site/Hero";
+import Houses from "@/components/site/Houses";
+import Guides from "@/components/site/Guides";
+import KnowFaq from "@/components/site/KnowFaq";
+import Wave from "@/components/site/Wave";
 import { getHomestayContent } from "@/lib/data/provider";
+import { faqSchemaItems } from "@/lib/site/faq";
 import { buildCanonicalUrl } from "@/lib/utils/format";
-import PublicPageLayout from "@/components/shared/PublicPageLayout";
-import { faqStructuredItems } from "@/lib/seo/content";
-import { getBreadcrumbSchema, getFaqSchema, getOrganizationSchema, getWebsiteSchema, getSiteSocialLinks } from "@/lib/seo/schema";
+import { getBreadcrumbSchema, getFaqSchema, getOrganizationSchema, getWebsiteSchema, getLodgingSchema } from "@/lib/seo/schema";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const dynamic = "force-dynamic";
+
 export const metadata = createPageMetadata({
-  title: "Homestay Teluk Batik & Lumut | Family Stay Near Pantai Teluk Batik",
+  title: { absolute: "Homestay Teluk Batik & Lumut | Family Stay Near Pantai Teluk Batik" },
   description:
-    "Website rasmi Homestay Teluk Batik dan Homestay Lekir Tanjung Kepah. Semak ketersediaan tarikh, harga semalam, kemudahan rumah, dan tempah melalui WhatsApp.",
+    "Website rasmi Homestay Teluk Batik dan Homestay Lekir Tanjung Kepah. Dua rumah penuh untuk keluarga dekat Pantai Teluk Batik, Lumut. Dari RM200 semalam, tempah melalui WhatsApp.",
   pathname: "/",
-  keywords: [
-    "homestay teluk batik",
-    "homestay teluk batik lumut",
-    "homestay murah teluk batik",
-    "homestay lumut dekat pantai",
-    "family homestay lumut",
-  ],
 });
+
+const HERO_IMAGE = {
+  src: "/images/homestays/lekir-tanjung-kepah/IMG-20250717-WA0059.jpg",
+  alt: "Homestay Lekir Tanjung Kepah, a white house under blue sky with palm trees",
+};
 
 export default async function HomePage() {
   const homestays = await getHomestayContent();
-  const socialLinks = getSiteSocialLinks();
-  const sameAs = socialLinks.length ? { sameAs: socialLinks } : {};
+  const homes = homestays.map((home) => ({
+    ...home,
+    images: home.images.filter((img) => img.src !== HERO_IMAGE.src),
+  }));
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -36,57 +38,22 @@ export default async function HomePage() {
       getWebsiteSchema(),
       getOrganizationSchema(),
       getBreadcrumbSchema([{ name: "Home", path: "/" }]),
-      getFaqSchema(faqStructuredItems),
-      ...homestays.map((home) => ({
-        "@type": "LodgingBusiness",
-        "@id": `${buildCanonicalUrl(home.detailPath || "/")}#lodging`,
-        name: home.name,
-        description: home.shortDescription?.en || home.shortDescription,
-        ...sameAs,
-        areaServed: ["Teluk Batik", "Lumut", "Lekir", "Manjung", "Perak"],
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Lumut",
-          addressRegion: "Perak",
-          addressCountry: "MY",
-        },
-        hasMap: home.mapUrl,
-        amenityFeature: (home.amenities?.en || home.amenities || []).map((item) => ({
-          "@type": "LocationFeatureSpecification",
-          name: item,
-        })),
-        offers: {
-          "@type": "Offer",
-          url: buildCanonicalUrl(home.detailPath || "/"),
-          price: home.pricePerNight,
-          priceCurrency: "MYR",
-          unitText: "night",
-          availability:
-            (home.blockedDates || []).length >= 365
-              ? "https://schema.org/SoldOut"
-              : "https://schema.org/InStock",
-        },
-        priceRange: `RM${home.pricePerNight} per night`,
-        url: buildCanonicalUrl(home.detailPath || "/"),
-      })),
+      getFaqSchema(faqSchemaItems("en").slice(0, 5), buildCanonicalUrl("/")),
+      ...homestays.map((home) => getLodgingSchema(home)),
     ],
   };
 
   return (
-    <PublicPageLayout>
-      <Hero homestays={homestays} />
-      <section id="homestays">
-        {homestays.map((homestay, index) => (
-          <HomestaySection key={homestay.slug} homestay={homestay} index={index} />
-        ))}
-      </section>
-      <NearbyAttractions />
-      <FaqSection />
-      <ContactBand />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
-    </PublicPageLayout>
+    <SitePage overHero datesHref="#plan">
+      <BookingProvider>
+        <Hero image={HERO_IMAGE} />
+        <Houses homes={homes} />
+      </BookingProvider>
+      <Wave kind="toMist" />
+      <Guides />
+      <Wave kind="toBg" />
+      <KnowFaq />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+    </SitePage>
   );
 }

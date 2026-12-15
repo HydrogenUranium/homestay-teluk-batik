@@ -61,7 +61,7 @@ export default function AvailabilityCalendar({ blockedDates = [], homestayName }
                   ? "text-slate-300"
                   : isBlocked
                     ? "bg-rose-100 font-semibold text-rose-700"
-                    : "bg-emerald-50 text-emerald-700"
+                    : "bg-sky-50 text-sky-800"
               }`}
               title={isBlocked ? t("common.unavailable") : t("common.available")}
             >
@@ -72,7 +72,7 @@ export default function AvailabilityCalendar({ blockedDates = [], homestayName }
       </div>
       <div className="mt-4 flex items-center gap-4 text-xs sm:text-sm">
         <span className="inline-flex items-center gap-2 text-slate-600">
-          <span className="h-3 w-3 rounded bg-emerald-100" /> {t("common.available")}
+          <span className="h-3 w-3 rounded bg-sky-100" /> {t("common.available")}
         </span>
         <span className="inline-flex items-center gap-2 text-slate-600">
           <span className="h-3 w-3 rounded bg-rose-100" /> {t("common.unavailable")}
