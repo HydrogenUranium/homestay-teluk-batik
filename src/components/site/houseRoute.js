@@ -1,3 +1,4 @@
+import { toJsonLd } from "@/lib/seo/jsonld";
 import { notFound } from "next/navigation";
 import SitePage from "./SitePage";
 import { BookingProvider } from "./Booking";
@@ -29,7 +30,7 @@ export async function renderHousePage(slug, heading, lead) {
       <BookingProvider initialHouse={slug}>
         <HouseDetail home={home} other={other} heading={heading} lead={lead} />
       </BookingProvider>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }} />
     </SitePage>
   );
 }

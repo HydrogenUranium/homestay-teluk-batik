@@ -1,3 +1,4 @@
+import { toJsonLd } from "@/lib/seo/jsonld";
 import SitePage from "@/components/site/SitePage";
 import GuidesIndex from "@/components/site/GuidesIndex";
 import { attractionGuides } from "@/lib/seo/content";
@@ -38,7 +39,7 @@ export default function NearbyAttractionsPage() {
   return (
     <SitePage>
       <GuidesIndex />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }} />
     </SitePage>
   );
 }

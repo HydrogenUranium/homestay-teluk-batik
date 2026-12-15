@@ -1,3 +1,4 @@
+import { toJsonLd } from "@/lib/seo/jsonld";
 import { notFound } from "next/navigation";
 import SitePage from "@/components/site/SitePage";
 import GuideDetail from "@/components/site/GuideDetail";
@@ -60,7 +61,7 @@ export default async function NearbyAttractionDetailPage({ params }) {
   return (
     <SitePage>
       <GuideDetail guide={guide} card={card} related={related} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }} />
     </SitePage>
   );
 }

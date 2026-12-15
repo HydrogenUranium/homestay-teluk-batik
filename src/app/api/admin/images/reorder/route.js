@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { assertAdmin } from "../../guard";
+import { HOMESTAY_SLUGS } from "@/lib/security/validate";
 import { reorderImages } from "@/lib/data/provider";
 
 const payloadSchema = z.object({
-  homestaySlug: z.string().min(1),
-  imageIds: z.array(z.string()).min(1),
+  homestaySlug: z.enum(HOMESTAY_SLUGS),
+  imageIds: z.array(z.string().regex(/^[A-Za-z0-9_-]{1,80}$/)).min(1).max(100),
 });
 
 export async function POST(request) {

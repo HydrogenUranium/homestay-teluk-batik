@@ -1,3 +1,4 @@
+import { toJsonLd } from "@/lib/seo/jsonld";
 import SitePage from "@/components/site/SitePage";
 import { BookingProvider } from "@/components/site/Booking";
 import Hero from "@/components/site/Hero";
@@ -53,7 +54,7 @@ export default async function HomePage() {
       <Guides />
       <Wave kind="toBg" />
       <KnowFaq />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }} />
     </SitePage>
   );
 }

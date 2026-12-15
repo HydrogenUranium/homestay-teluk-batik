@@ -1,3 +1,4 @@
+import { toJsonLd } from "@/lib/seo/jsonld";
 import SitePage from "@/components/site/SitePage";
 import FaqPageBody from "@/components/site/FaqPageBody";
 import { faqSchemaItems } from "@/lib/site/faq";
@@ -29,7 +30,7 @@ export default function FaqPage() {
   return (
     <SitePage>
       <FaqPageBody />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }} />
     </SitePage>
   );
 }
