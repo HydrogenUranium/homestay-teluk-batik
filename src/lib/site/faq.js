@@ -82,16 +82,15 @@ export const SITE_FAQ = [
     },
   },
   {
-    // OWNER TO CONFIRM: does either house have a pool? If not, change the
-    // answer to a clear "No". Kept close to the original wording until then.
+    // Owner confirmed 15 Dec 2026: neither house has a pool.
     id: "pool",
     q: {
       en: "Do you have a Teluk Batik homestay with a pool?",
       bm: "Ada homestay Teluk Batik dengan kolam?",
     },
     a: {
-      en: "Our two houses focus on comfortable stays near the beach. Message us on WhatsApp for current options.",
-      bm: "Buat masa ini kami fokus pada penginapan selesa berhampiran pantai. Hubungi kami melalui WhatsApp untuk pilihan semasa.",
+      en: "No. Neither of our two houses has a swimming pool. Pantai Teluk Batik and Lumut Bay Waterpark are a short drive away.",
+      bm: "Tidak. Kedua-dua homestay kami tiada kolam renang. Pantai Teluk Batik dan Lumut Bay Waterpark hanya sebentar perjalanan dengan kereta.",
     },
   },
 ];
