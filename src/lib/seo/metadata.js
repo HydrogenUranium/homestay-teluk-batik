@@ -23,7 +23,7 @@ export function createPageMetadata({ title, description, pathname, keywords = []
       card: "summary_large_image",
       title,
       description,
-      images: [buildCanonicalUrl("/branding/og-homestay-teluk-batik.svg")],
+      images: [buildCanonicalUrl("/branding/og-homestay.jpg")],
     },
   };
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { PREVIEW_READ_ONLY_MESSAGE, writesAllowed } from "@/lib/utils/write-guard";
 import { ADMIN_COOKIE_NAME, SUPABASE_ACCESS_COOKIE_NAME, createSessionToken } from "@/lib/auth/session";
 
 function getAuthMode() {
@@ -43,6 +44,9 @@ async function loginWithLocal(username, password) {
 }
 
 export async function POST(request) {
+  if (!writesAllowed()) {
+    return NextResponse.json({ message: PREVIEW_READ_ONLY_MESSAGE }, { status: 403 });
+  }
   try {
     const { username, password } = await request.json();
     if (!username || !password) {

@@ -24,10 +24,6 @@ export const metadata = {
   applicationName: "Homestay Teluk Batik",
   alternates: {
     canonical: buildCanonicalUrl("/"),
-    languages: {
-      "en-MY": buildCanonicalUrl("/"),
-      "ms-MY": buildCanonicalUrl("/"),
-    },
   },
   openGraph: {
     title: "Homestay Teluk Batik & Homestay Lekir Tanjung Kepah",
@@ -39,7 +35,7 @@ export const metadata = {
     locale: "en_MY",
     images: [
       {
-        url: buildCanonicalUrl("/branding/og-homestay-teluk-batik.svg"),
+        url: buildCanonicalUrl("/branding/og-homestay.jpg"),
         width: 1200,
         height: 630,
         alt: "Homestay Teluk Batik and Homestay Lekir Tanjung Kepah",
@@ -50,7 +46,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Homestay Teluk Batik & Lekir Tanjung Kepah",
     description: "Check availability and book your Teluk Batik holiday stay via WhatsApp.",
-    images: [buildCanonicalUrl("/branding/og-homestay-teluk-batik.svg")],
+    images: [buildCanonicalUrl("/branding/og-homestay.jpg")],
   },
   keywords: [
     "homestay Teluk Batik",
@@ -61,8 +57,6 @@ export const metadata = {
     "Pulau Pangkor",
     "TLDM Lumut",
     "Bukit 300 Lumut",
-    "best homestay Teluk Batik",
-    "homestay swimming pool",
   ],
 };
 

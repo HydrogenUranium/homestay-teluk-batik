@@ -7,7 +7,7 @@ import { getHomestayContent } from "@/lib/data/provider";
 import { buildCanonicalUrl } from "@/lib/utils/format";
 import PublicPageLayout from "@/components/shared/PublicPageLayout";
 import { faqStructuredItems } from "@/lib/seo/content";
-import { getBreadcrumbSchema, getFaqSchema, getOrganizationSchema, getWebsiteSchema } from "@/lib/seo/schema";
+import { getBreadcrumbSchema, getFaqSchema, getOrganizationSchema, getWebsiteSchema, getSiteSocialLinks } from "@/lib/seo/schema";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const dynamic = "force-dynamic";
@@ -27,20 +27,14 @@ export const metadata = createPageMetadata({
 
 export default async function HomePage() {
   const homestays = await getHomestayContent();
-  const socialLinks = [
-    process.env.NEXT_PUBLIC_TIKTOK_URL || "https://www.tiktok.com",
-    process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com",
-    process.env.NEXT_PUBLIC_X_URL || "https://x.com",
-  ];
+  const socialLinks = getSiteSocialLinks();
+  const sameAs = socialLinks.length ? { sameAs: socialLinks } : {};
 
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
       getWebsiteSchema(),
-      {
-        ...getOrganizationSchema(),
-        sameAs: socialLinks,
-      },
+      getOrganizationSchema(),
       getBreadcrumbSchema([{ name: "Home", path: "/" }]),
       getFaqSchema(faqStructuredItems),
       ...homestays.map((home) => ({
@@ -48,7 +42,7 @@ export default async function HomePage() {
         "@id": `${buildCanonicalUrl(home.detailPath || "/")}#lodging`,
         name: home.name,
         description: home.shortDescription?.en || home.shortDescription,
-        sameAs: socialLinks,
+        ...sameAs,
         areaServed: ["Teluk Batik", "Lumut", "Lekir", "Manjung", "Perak"],
         address: {
           "@type": "PostalAddress",
@@ -72,13 +66,7 @@ export default async function HomePage() {
               ? "https://schema.org/SoldOut"
               : "https://schema.org/InStock",
         },
-        additionalProperty: [
-          {
-            "@type": "PropertyValue",
-            name: "Unavailable dates",
-            value: (home.blockedDates || []).join(", "),
-          },
-        ],
+        priceRange: `RM${home.pricePerNight} per night`,
         url: buildCanonicalUrl(home.detailPath || "/"),
       })),
     ],
